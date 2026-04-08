@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>채팅 주제 브랜치</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 사이드바: 브랜치 리스트 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="icon">⎇</span>
+        <h2>브랜치 목록</h2>
+      </div>
+      <ul class="branch-list" id="branchList">
+        <!-- 동적으로 생성 -->
+      </ul>
+    </aside>
+
+    <!-- 메인 채팅 영역 -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <span class="branch-badge" id="currentBranchBadge">⎇ main</span>
+        <span class="branch-desc" id="currentBranchDesc">메인 대화</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <!-- 메시지들 -->
+      </div>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="메시지를 입력하세요..."
+          autocomplete="off"
+        />
+        <button id="sendBtn">전송</button>
+        <button id="branchBtn" class="branch-create-btn" title="선택한 메시지에서 새 주제 브랜치 생성">
+          ⎇ 브랜치
+        </button>
+      </div>
+
+      <!-- 브랜치 생성 모달 -->
+      <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+          <h3>새 주제 브랜치 생성</h3>
+          <p class="modal-hint">이 메시지부터 새로운 주제로 분기합니다.</p>
+          <label>브랜치 이름 (주제)</label>
+          <input type="text" id="branchNameInput" placeholder="예: 결제 기능, UI 디자인..." />
+          <div class="modal-actions">
+            <button id="cancelBranch" class="btn-secondary">취소</button>
+            <button id="confirmBranch" class="btn-primary">생성</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

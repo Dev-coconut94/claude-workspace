@@ -1,0 +1,409 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ─── 사이드바 ─── */
+.sidebar {
+  width: 240px;
+  background: #161b22;
+  border-right: 1px solid #30363d;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid #30363d;
+  font-weight: 600;
+  color: #8b949e;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-header .icon {
+  font-size: 16px;
+}
+
+.branch-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0;
+}
+
+.branch-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 2px 8px;
+  transition: background 0.15s;
+  font-size: 14px;
+  color: #8b949e;
+  border-left: 3px solid transparent;
+}
+
+.branch-item:hover {
+  background: #21262d;
+  color: #e6edf3;
+}
+
+.branch-item.active {
+  background: #21262d;
+  color: #58a6ff;
+  border-left-color: #58a6ff;
+  font-weight: 600;
+}
+
+.branch-item .branch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30363d;
+  flex-shrink: 0;
+}
+
+.branch-item.active .branch-dot {
+  background: #58a6ff;
+}
+
+.branch-item .branch-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.branch-item .branch-count {
+  font-size: 11px;
+  background: #30363d;
+  padding: 1px 6px;
+  border-radius: 10px;
+  color: #8b949e;
+}
+
+.branch-item.active .branch-count {
+  background: #1f3a5f;
+  color: #58a6ff;
+}
+
+/* ─── 채팅 영역 ─── */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+
+.branch-badge {
+  font-size: 13px;
+  font-weight: 600;
+  background: #1f3a5f;
+  color: #58a6ff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #1d4b82;
+}
+
+.branch-desc {
+  font-size: 14px;
+  color: #8b949e;
+}
+
+/* ─── 메시지 ─── */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+  position: relative;
+}
+
+.message.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message-meta {
+  font-size: 11px;
+  color: #8b949e;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.message-bubble:hover {
+  opacity: 0.85;
+}
+
+.message.user .message-bubble {
+  background: #1f6feb;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.message.assistant .message-bubble {
+  background: #21262d;
+  color: #e6edf3;
+  border-bottom-left-radius: 4px;
+  border: 1px solid #30363d;
+}
+
+.message-bubble.selected {
+  outline: 2px solid #f78166;
+  outline-offset: 2px;
+}
+
+.branch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  background: #2d1f3d;
+  color: #d2a8ff;
+  border: 1px solid #6e40c9;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-top: 4px;
+}
+
+.branch-origin-marker {
+  font-size: 11px;
+  color: #f78166;
+  background: #2d1717;
+  border: 1px solid #6e2b2b;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* ─── 입력창 ─── */
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px;
+  background: #161b22;
+  border-top: 1px solid #30363d;
+}
+
+.input-area input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #e6edf3;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input-area input:focus {
+  border-color: #58a6ff;
+}
+
+.input-area input::placeholder {
+  color: #484f58;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  transition: background 0.15s;
+}
+
+#sendBtn {
+  background: #238636;
+  color: #fff;
+}
+
+#sendBtn:hover {
+  background: #2ea043;
+}
+
+.branch-create-btn {
+  background: #30363d;
+  color: #e6edf3;
+  border: 1px solid #484f58;
+}
+
+.branch-create-btn:hover {
+  background: #3d444e;
+  border-color: #58a6ff;
+  color: #58a6ff;
+}
+
+/* ─── 모달 ─── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 28px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-hint {
+  font-size: 13px;
+  color: #8b949e;
+  margin-top: -6px;
+}
+
+.modal label {
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.modal input {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #e6edf3;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+
+.modal input:focus {
+  border-color: #58a6ff;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.btn-primary {
+  background: #238636;
+  color: #fff;
+  padding: 8px 20px;
+}
+
+.btn-primary:hover {
+  background: #2ea043;
+}
+
+.btn-secondary {
+  background: #21262d;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  padding: 8px 20px;
+}
+
+.btn-secondary:hover {
+  background: #30363d;
+}
+
+/* ─── 스크롤바 ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}
+
+/* ─── 빈 상태 ─── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #484f58;
+  font-size: 14px;
+  gap: 8px;
+  text-align: center;
+}
+
+.empty-state .big-icon {
+  font-size: 40px;
+  opacity: 0.4;
+}
